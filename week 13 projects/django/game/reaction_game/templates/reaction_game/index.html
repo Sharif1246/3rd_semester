@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>Reaction Time Game</title>
+</head>
+<body>
+    <h1>Reaction Time Game</h1>
+    <p>{{ message }}</p>
+
+    {% if ready %}
+        <form method="post">
+            {% csrf_token %}
+            <button type="submit" name="action" value="click">CLICK NOW!</button>
+        </form>
+    {% else %}
+        <form method="post">
+            {% csrf_token %}
+            <button type="submit" name="action" value="start">Start a round</button>
+        </form>
+    {% endif %}
+
+    <p>Last time: {% if last_time %}{{ last_time }} ms{% else %}--{% endif %}</p>
+    <p>Best time: {% if best_time %}{{ best_time }} ms{% else %}--{% endif %}</p>
+</body>
+</html>
